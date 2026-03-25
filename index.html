@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Школьный проект: Биология и профессии будущего</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{margin:0;font-family:'Inter',sans-serif;background:#f8fafc;color:#0f172a;scroll-behavior:smooth;}
+header{background:white;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.05);position:sticky;top:0;}
+nav a{margin-left:20px;text-decoration:none;color:#334155;font-weight:600;}
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:120px 20px;text-align:center;}
+section{padding:80px 20px;max-width:1100px;margin:auto;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.05);cursor:pointer;transition:0.3s;}
+.card:hover{transform:scale(1.03);}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;}
+.modal-content{background:white;padding:25px;border-radius:10px;max-width:400px;}
+.quiz button{margin:5px 0;padding:12px;width:100%;border:none;border-radius:10px;background:#16a34a;color:white;font-size:16px;cursor:pointer;transition:0.3s;}
+.quiz button.selected{background:#1e40af;}
+.quiz button:hover{background:#15803d;}
+.chart-container{max-width:400px;margin:20px auto;}
+canvas{width:100% !important;height:auto !important;}
+.result{margin-top:15px;font-weight:600;font-size:18px;}
+</style>
+</head>
+<body>
+
+<header>
+<strong>Школьный проект</strong>
+<nav>
+<a href="#about">О проекте</a>
+<a href="#careers">Профессии</a>
+<a href="#charts">Диаграммы</a>
+<a href="#quiz">Тест</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Биология — фундамент профессий будущего</h1>
+<p>Интерактивный профориентационный проект</p>
+</div>
+
+<section id="about">
+<h2>О проекте</h2>
+<p>Проект изучает роль биологии в выборе профессии. Школьники узнают современные направления науки и получают интерактивные инструменты для понимания своих интересов.</p>
+</section>
+
+<section id="careers">
+<h2>Профессии (нажми на карточку для подробностей)</h2>
+<div class="grid">
+<div class="card" onclick="openModal('Биоинформатик','Работает с геномными данными, разрабатывает алгоритмы для медицины и исследований. Требует знания биологии и программирования. Участвует в проектах по персонализированной медицине и анализу больших данных.')">Биоинформатик</div>
+<div class="card" onclick="openModal('Эколог','Изучает влияние человека на природу, разрабатывает проекты по защите экосистем. Важны аналитические и полевые навыки. Участвует в исследованиях по биоразнообразию и мониторингу климата.')">Эколог</div>
+<div class="card" onclick="openModal('Генный инженер','Редактирует ДНК, создаёт новые биологические решения и лекарства. Требуются знания молекулярной биологии и лабораторные навыки. Работает с CRISPR-технологиями и биоинженерными проектами.')">Генный инженер</div>
+<div class="card" onclick="openModal('Врач','Диагностирует, лечит и помогает людям. Важны знание биологии, медицина и коммуникационные навыки. Может специализироваться на генетике, терапии и исследовании редких заболеваний.')">Врач</div>
+<div class="card" onclick="openModal('Иммунолог','Разрабатывает вакцины и исследует иммунную систему человека. Требуются лабораторные навыки и знание микробиологии. Участвует в клинических исследованиях и разработке новых препаратов.')">Иммунолог</div>
+<div class="card" onclick="openModal('Биотехнолог','Создаёт новые препараты, биоматериалы и технологии. Необходимы знания биохимии и инженерии. Разрабатывает промышленные и медицинские биотехнологические решения.')">Биотехнолог</div>
+<div class="card" onclick="openModal('Ботаник','Изучает растения, их свойства и возможности применения. Важны наблюдательность и аналитические навыки. Участвует в селекции, агрономических исследованиях и сохранении редких видов.')">Ботаник</div>
+<div class="card" onclick="openModal('Нейробиолог','Изучает мозг, нервную систему и когнитивные процессы. Требуются исследования, эксперименты и аналитика. Работает с нейроинтерфейсами и исследует влияние генетики на когнитивные способности.')">Нейробиолог</div>
+</div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<h3 id="modalTitle"></h3>
+<p id="modalText"></p>
+<button onclick="closeModal()">Закрыть</button>
+</div>
+</div>
+
+<section id="charts">
+<h2>Результаты исследования</h2>
+<div class="chart-container"><canvas id="chart1"></canvas></div>
+<div class="chart-container"><canvas id="chart2"></canvas></div>
+<div class="chart-container"><canvas id="chart3"></canvas></div>
+<div class="chart-container"><canvas id="chart4"></canvas></div>
+<div class="chart-container"><canvas id="chart5"></canvas></div>
+</section>
+
+<section id="quiz" class="quiz">
+<h2>Тест: какая профессия тебе подходит?</h2>
+<div>
+<p>1. Что тебе больше нравится?</p>
+<button onclick="selectAnswer(this,'tech')">Технологии</button>
+<button onclick="selectAnswer(this,'nature')">Природа</button>
+<button onclick="selectAnswer(this,'people')">Помогать людям</button>
+
+<p>2. Что интереснее?</p>
+<button onclick="selectAnswer(this,'tech')">Компьютеры</button>
+<button onclick="selectAnswer(this,'nature')">Животные</button>
+<button onclick="selectAnswer(this,'people')">Медицина</button>
+
+<p>3. Любишь ли ты работать в лаборатории?</p>
+<button onclick="selectAnswer(this,'tech')">Да</button>
+<button onclick="selectAnswer(this,'people')">Нет</button>
+
+<p>4. Интересует ли мозг человека и нейронаука?</p>
+<button onclick="selectAnswer(this,'tech')">Да</button>
+<button onclick="selectAnswer(this,'nature')">Нет</button>
+
+<p>5. Нравится ли тебе программирование и анализ данных?</p>
+<button onclick="selectAnswer(this,'tech')">Да</button>
+<button onclick="selectAnswer(this,'people')">Нет</button>
+
+<p>6. Хочешь спасать природу?</p>
+<button onclick="selectAnswer(this,'nature')">Да</button>
+<button onclick="selectAnswer(this,'people')">Нет</button>
+
+<p>7. Хочешь помогать людям напрямую?</p>
+<button onclick="selectAnswer(this,'people')">Да</button>
+<button onclick="selectAnswer(this,'tech')">Нет</button>
+
+<button onclick="showResult()">Проверить результат</button>
+<p class="result" id="result"></p>
+</div>
+</section>
+
+<section>
+<h2>Вывод</h2>
+<p>Проект помогает школьникам узнать новые профессии, понять свои интересы и связать их с биологией и современными науками. Подробная информация о профессиях позволяет лучше подготовиться к будущему выбору.</p>
+</section>
+
+<section>
+<h2>Контакты</h2>
+<p>Email: vova1.bk@bk.ru</p>
+</section>
+
+<script>
+function openModal(title,text){document.getElementById('modal').style.display='flex';document.getElementById('modalTitle').innerText=title;document.getElementById('modalText').innerText=text;}
+function closeModal(){document.getElementById('modal').style.display='none';}
+
+new Chart(document.getElementById('chart1'),{type:'pie',data:{labels:['Любят биологию','Нет'],datasets:[{data:[62,38]}]}});
+new Chart(document.getElementById('chart2'),{type:'bar',data:{labels:['ЕГЭ да','ЕГЭ нет'],datasets:[{data:[37,63]}]}});
+new Chart(document.getElementById('chart3'),{type:'pie',data:{labels:['Узнали новые профессии','Не узнали'],datasets:[{data:[81,19]}]}});
+new Chart(document.getElementById('chart4'),{type:'pie',data:{labels:['Заинтересовались биологией','Не заинтересовались'],datasets:[{data:[67,33]}]}});
+new Chart(document.getElementById('chart5'),{type:'pie',data:{labels:['Поняли связь с профессией','Не поняли'],datasets:[{data:[72,28]}]}});
+
+let scores={tech:0,nature:0,people:0};
+function selectAnswer(btn,type){
+  // Снимаем выделение у кнопок в том же вопросе
+  let siblings = btn.parentNode.querySelectorAll('button');
+  siblings.forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  scores[type]++;
+}
+
+function showResult(){
+  let max=Object.keys(scores).reduce((a,b)=>scores[a]>=scores[b]?a:b);
+  let res='';
+  if(max==='tech') res='Тебе подходит: биоинформатик, генный инженер или нейробиолог';
+  if(max==='nature') res='Тебе подходит: эколог, ботаник или биолог';
+  if(max==='people') res='Тебе подходит: врач, иммунолог или биотехнолог';
+  document.getElementById('result').innerText=res;
+  // Сброс очков для повторного прохождения
+  scores={tech:0,nature:0,people:0};
+}
+</script>
+
+</body>
+</html>
